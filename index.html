@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Task Manager Pro</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <header>
+    <h1><i class="fas fa-tasks"></i> Task Manager Pro</h1>
+    <div class="actions">
+      <button onclick="exportTasks()" class="btn"><i class="fas fa-file-export"></i> Export</button>
+      <label for="importFile" class="btn">
+        <i class="fas fa-file-import"></i> Import
+        <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importTasks(event)">
+      </label>
+    </div>
+  </header>
+
+  <form id="taskForm">
+    <div class="form-group">
+      <input type="text" id="taskName" name="taskName" placeholder="Task Name" required />
+    </div>
+    <div class="form-group">
+      <input type="text" id="assignedTo" name="assignedTo" placeholder="Assigned To" required />
+    </div>
+    <div class="form-group">
+      <select id="priority" name="priority" required>
+        <option value="">Select Priority</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <input type="date" id="dueDate" name="dueDate" required />
+    </div>
+    <div class="form-group">
+      <select id="status" name="status" required>
+        <option value="Not Started">Not Started</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+    </div>
+    <div class="form-group full-width">
+      <textarea id="comments" name="comments" placeholder="Comments"></textarea>
+    </div>
+    <div class="form-group full-width">
+      <label for="fileUpload" class="file-upload">
+        <i class="fas fa-paperclip"></i> Attach File
+        <input type="file" id="fileUpload" style="display: none;">
+      </label>
+      <span id="fileName"></span>
+    </div>
+    <div class="form-group full-width">
+      <button type="submit" class="btn primary"><i class="fas fa-plus"></i> Add Task</button>
+      <button type="button" onclick="clearForm()" class="btn secondary"><i class="fas fa-times"></i> Clear</button>
+    </div>
+  </form>
+
+  <div class="filters">
+    <div class="filter-group">
+      <label for="filterStatus">Status:</label>
+      <select id="filterStatus" onchange="filterTasks()">
+        <option value="">All Status</option>
+        <option value="Not Started">Not Started</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="filterPriority">Priority:</label>
+      <select id="filterPriority" onchange="filterTasks()">
+        <option value="">All Priorities</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <input type="text" id="searchBox" placeholder="Search tasks..." oninput="filterTasks()">
+    </div>
+  </div>
+
+  <div class="task-list">
+    <table id="taskTable">
+      <thead>
+        <tr>
+          <th>Task Name</th>
+          <th>Assigned To</th>
+          <th>Priority</th>
+          <th>Due Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Tasks will be inserted here by JavaScript -->
+      </tbody>
+    </table>
+  </div>
+
+  <div class="summary-container">
+    <div id="summaryReport" class="summary-report">
+      <h3><i class="fas fa-chart-pie"></i> Task Summary</h3>
+      <div class="summary-stats">
+        <div class="stat-card">
+          <span class="stat-value" id="totalTasks">0</span>
+          <span class="stat-label">Total Tasks</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="completedTasks">0</span>
+          <span class="stat-label">Completed</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="inProgressTasks">0</span>
+          <span class="stat-label">In Progress</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="highPriorityTasks">0</span>
+          <span class="stat-label">High Priority</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Task Details Modal -->
+  <div id="taskModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Task Details</h2>
+      <div id="taskDetails"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
